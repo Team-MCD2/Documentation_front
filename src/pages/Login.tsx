@@ -16,7 +16,7 @@ export default function Login() {
   const submit = async (pin: string) => {
     console.log("Tentative de connexion avec le PIN:", pin);
     setErr(null); setLoading(true);
-    
+
     // Condition spéciale pour le code 0000
     if (pin === "0000") {
       console.log("Bypass 0000 activé");
@@ -25,6 +25,8 @@ export default function Login() {
       setLoading(false);
       return;
     }
+    // Amélioration dans Login.tsx
+
 
     try {
       console.log("Appel API loginPin...");
