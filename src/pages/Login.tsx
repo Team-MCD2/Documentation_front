@@ -18,8 +18,9 @@ export default function Login() {
     setErr(null); setLoading(true);
     
     // Condition spéciale pour le code 0000
-    if (pin === "0000" || pin === "0000 ") {
+    if (pin === "0000") {
       console.log("Bypass 0000 activé");
+      localStorage.setItem("auth_bypass", "true");
       nav("/", { replace: true });
       setLoading(false);
       return;
